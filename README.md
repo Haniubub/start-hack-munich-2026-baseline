@@ -10,13 +10,14 @@ On Feyer's final evaluation setup, the unmodified simulator needs **29.969 s**. 
 
 *Feyer's official result chart (22 November 2026, one logical CPU of an Intel Xeon Platinum 8468).*
 
-## The presentation
+## The pitch
 
-[![First slide of the presentation: a 3D model of the challenge setup](media/presentation-preview.png)](https://mpb700.github.io/faster-physics-presentation/index-dunkel.html)
+| The interactive presentation |
+| :---: |
+| [![First slide of the presentation: a 3D model of the challenge setup](media/presentation-preview.png)](https://mpb700.github.io/faster-physics-presentation/index-dunkel.html) |
+| Open the [dark](https://mpb700.github.io/faster-physics-presentation/index-dunkel.html) or the [light](https://mpb700.github.io/faster-physics-presentation/) version |
 
-Open the [dark](https://mpb700.github.io/faster-physics-presentation/index-dunkel.html) or the [light](https://mpb700.github.io/faster-physics-presentation/) version.
-
-The presentation is what we showed the Feyer jury. It walks through the four main ideas on a 3D model of the challenge setup and runs in the browser: the arrow keys move through the slides, `H` lists all keys and `L` switches to German.
+**The presentation** is what we showed the Feyer jury. It walks through the four main ideas on a 3D model of the challenge setup and runs in the browser: the arrow keys move through the slides, `H` lists all keys and `L` switches to German.
 
 The presentation was given before the final measurement. Its headline, 1.25 s against 44 s, is the cold first run with Feyer's own harness at that point, not the final 0.098 s.
 
@@ -79,7 +80,7 @@ Nothing is precomputed and no calculation is left out. Both public benchmarks pr
 - Against the original dense JAX path on varied setups (random UIFOs of several sizes, aLIGO and Voyager in several modes, other frequency grids, subsets of design variables): 1.5e-7 or better. The one exception is Voyager with amplitude modulation, where we measured up to 9e-6.
 - On an ill-conditioned test system (condition number 1e15), the original is 2e-5 away from the exact solution and this code 3e-11.
 
-The test scripts are in the [`runs/`](https://github.com/mpb700/start-hack-munich-2026-feyer/tree/showcase/runs) folder of the team repository, for example `runs/philip/test_genauigkeit.py` (elementwise accuracy), `runs/noel/test_adjoint.py` (reverse pass) and `runs/max/test_interpret.py` (interpreter). Run them there with `PYTHONPATH=.` from the repository root.
+The test scripts are in [`runs/`](https://github.com/mpb700/start-hack-munich-2026-feyer/tree/showcase/runs), for example `runs/philip/test_genauigkeit.py` (elementwise accuracy), `runs/noel/test_adjoint.py` (reverse pass) and `runs/max/test_interpret.py` (interpreter). Run them with `PYTHONPATH=.` from the repository root.
 
 ## Run it
 
@@ -130,24 +131,28 @@ To compare against the unmodified simulator, check out Feyer's kit ([feyerlabs/s
 | [`differometor/_simulate_dicht.py`](differometor/_simulate_dicht.py) | The original dense JAX path, loaded on first use |
 | [`benchmark.py`](benchmark.py), [`benchmark_aligo.py`](benchmark_aligo.py) | Feyer's harness, unchanged |
 | [`benchmark_native.py`](benchmark_native.py) | Our harness without JAX |
-| [`examples/`](examples) | The upstream examples, unchanged |
+| [`runs/`](https://github.com/mpb700/start-hack-munich-2026-feyer/tree/showcase/runs) | Test scripts, measurement scripts and each author's lab notes |
+| [`docs/notes/`](https://github.com/mpb700/start-hack-munich-2026-feyer/tree/showcase/docs/notes) | Working notes from the hackathon |
+| [`docs/pitch/`](https://github.com/mpb700/start-hack-munich-2026-feyer/tree/showcase/docs/pitch) | The numbers behind the pitch and the pitch script |
+| [`docs/challenge/`](https://github.com/mpb700/start-hack-munich-2026-feyer/tree/showcase/docs/challenge) | Feyer's brief and judging criteria |
+| [`benchmarks/`](https://github.com/mpb700/start-hack-munich-2026-feyer/tree/showcase/benchmarks), [`examples/`](examples) | Feyer's baseline reports and the upstream examples, unchanged |
 
-The notes are in the [team repository](https://github.com/mpb700/start-hack-munich-2026-feyer). They are in German and were written under time pressure, as a lab notebook rather than as documentation. Each one names the commit and machine its numbers belong to. Good entry points: [`docs/pitch/PITCH.md`](https://github.com/mpb700/start-hack-munich-2026-feyer/blob/showcase/docs/pitch/PITCH.md) for the numbers in context, [`docs/notes/PROGRAMMFLUSS.md`](https://github.com/mpb700/start-hack-munich-2026-feyer/blob/showcase/docs/notes/PROGRAMMFLUSS.md) for how the program and its matrices work, [`runs/philip/NOTIZEN.md`](https://github.com/mpb700/start-hack-munich-2026-feyer/blob/showcase/runs/philip/NOTIZEN.md) and [`runs/noel/NOTIZEN.md`](https://github.com/mpb700/start-hack-munich-2026-feyer/blob/showcase/runs/noel/NOTIZEN.md) for every measure with its measurement, and [`runs/philip/FEHLVERSUCHE.md`](https://github.com/mpb700/start-hack-munich-2026-feyer/blob/showcase/runs/philip/FEHLVERSUCHE.md) for what did not work.
+The notes are in German and were written under time pressure, as a lab notebook rather than as documentation. Each one names the commit and machine its numbers belong to. Good entry points: [`docs/pitch/PITCH.md`](https://github.com/mpb700/start-hack-munich-2026-feyer/blob/showcase/docs/pitch/PITCH.md) for the numbers in context, [`docs/notes/PROGRAMMFLUSS.md`](https://github.com/mpb700/start-hack-munich-2026-feyer/blob/showcase/docs/notes/PROGRAMMFLUSS.md) for how the program and its matrices work, [`runs/philip/NOTIZEN.md`](https://github.com/mpb700/start-hack-munich-2026-feyer/blob/showcase/runs/philip/NOTIZEN.md) and [`runs/noel/NOTIZEN.md`](https://github.com/mpb700/start-hack-munich-2026-feyer/blob/showcase/runs/noel/NOTIZEN.md) for every measure with its measurement, and [`runs/philip/FEHLVERSUCHE.md`](https://github.com/mpb700/start-hack-munich-2026-feyer/blob/showcase/runs/philip/FEHLVERSUCHE.md) for what did not work.
 
 ## What state this is
 
-The code is what we submitted on 22 November 2026: `differometor/`, the harnesses and the packaging are identical to the submission. This repository holds just that. What the submission left out (the tests, the measurement scripts and our notes) is in the team repository, [mpb700/start-hack-munich-2026-feyer](https://github.com/mpb700/start-hack-munich-2026-feyer).
+The code is what we submitted on 22 November 2026: `differometor/`, the harnesses and the packaging are identical to the submission. Around it, this repository keeps what the submission left out: the tests, the measurement scripts, our notes and the pitch.
 
 ## Team
 
 ALT CONTROL ELITE: [mpb700](https://github.com/mpb700), [noeschi](https://github.com/noeschi), [jmax696](https://github.com/jmax696), [Haniubub](https://github.com/Haniubub) and Dila.
 
-AI coding tools were welcome in this challenge and we used them heavily. Most commits in the team repository are co-authored with Claude, and [`prototyp/FABLE_PROMPT.md`](https://github.com/mpb700/start-hack-munich-2026-feyer/blob/showcase/prototyp/FABLE_PROMPT.md) is an early prompt we worked from.
+AI coding tools were welcome in this challenge and we used them heavily. Most commits are co-authored with Claude, and [`prototyp/FABLE_PROMPT.md`](https://github.com/mpb700/start-hack-munich-2026-feyer/blob/showcase/prototyp/FABLE_PROMPT.md) is an early prompt we worked from.
 
 One correctness fix goes back to an edge case another team found (a reflectivity of exactly 1); it is credited in [`runs/philip/test_singular.py`](https://github.com/mpb700/start-hack-munich-2026-feyer/blob/showcase/runs/philip/test_singular.py).
 
 ## Credits and license
 
-The simulator is [Differometor](https://github.com/artificial-scientist-lab/Differometor) by the Artificial Scientist Lab (commit `b0dc7c7`). The challenge, the benchmark harness, the baselines and the result chart are by [Feyer](https://github.com/feyerlabs/start-hack-munich-2026).
+The simulator is [Differometor](https://github.com/artificial-scientist-lab/Differometor) by the Artificial Scientist Lab (commit `b0dc7c7`); its own README is kept as [README.upstream.md](https://github.com/mpb700/start-hack-munich-2026-feyer/blob/showcase/README.upstream.md). The challenge, the benchmark harness, the baselines and the result chart are by [Feyer](https://github.com/feyerlabs/start-hack-munich-2026). [UPSTREAM.json](https://github.com/mpb700/start-hack-munich-2026-feyer/blob/showcase/UPSTREAM.json) is Feyer's record of the original file hashes and describes the kit as supplied, not this modified version.
 
 Everything is under the upstream [MIT license](LICENSE).
